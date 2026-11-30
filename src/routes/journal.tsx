@@ -76,7 +76,6 @@ function JournalPage() {
       try {
         const res = await window.fetch('/api/journal', {
           credentials: 'include',
-          headers: { 'x-user-id': user.id },
         })
         if (res.ok) {
           const fetchedData = await res.json()
@@ -100,7 +99,6 @@ function JournalPage() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          'x-user-id': user.id,
           'x-user-lang': i18n.language || 'fr',
         },
         body: JSON.stringify({ content, lang: i18n.language || 'fr' }),
@@ -125,7 +123,6 @@ function JournalPage() {
       const res = await window.fetch(`/api/journal/${id}`, {
         method: 'DELETE',
         credentials: 'include',
-        headers: { 'x-user-id': user.id },
       })
 
       if (res.ok) {

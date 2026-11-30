@@ -41,7 +41,7 @@ export async function getVapidPublicKey(): Promise<string> {
 }
 
 export async function subscribeToPushNotifications(
-  userId: string,
+  _userId?: string,
 ): Promise<{ success: boolean; error?: string }> {
   if (!isPushNotificationSupported()) {
     return {
@@ -80,7 +80,6 @@ export async function subscribeToPushNotifications(
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
-        'x-user-id': userId,
       },
       body: JSON.stringify({
         endpoint: subJson.endpoint,
@@ -106,7 +105,7 @@ export async function subscribeToPushNotifications(
 }
 
 export async function unsubscribeFromPushNotifications(
-  userId: string,
+  _userId?: string,
 ): Promise<{ success: boolean; error?: string }> {
   if (!isPushNotificationSupported()) {
     return { success: false }
@@ -125,7 +124,6 @@ export async function unsubscribeFromPushNotifications(
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          'x-user-id': userId,
         },
         body: JSON.stringify({ endpoint }),
       })
@@ -139,7 +137,7 @@ export async function unsubscribeFromPushNotifications(
 }
 
 export async function checkPushSubscriptionStatus(
-  userId: string,
+  _userId?: string,
 ): Promise<boolean> {
   if (!isPushNotificationSupported()) return false
 
@@ -150,7 +148,6 @@ export async function checkPushSubscriptionStatus(
 
     const res = await window.fetch('/api/notifications/status', {
       credentials: 'include',
-      headers: { 'x-user-id': userId },
     })
 
     if (res.ok) {
@@ -165,7 +162,7 @@ export async function checkPushSubscriptionStatus(
 }
 
 export async function triggerTestPush(
-  userId: string,
+  _userId?: string,
   lang: string = 'fr',
 ): Promise<boolean> {
   try {
@@ -173,7 +170,6 @@ export async function triggerTestPush(
       method: 'POST',
       credentials: 'include',
       headers: {
-        'x-user-id': userId,
         'x-user-lang': lang,
       },
     })

@@ -22,11 +22,10 @@ export class SynthesisController {
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),
     });
-    const userId = session?.user?.id || (req.headers['x-user-id'] as string);
-    if (!userId) {
+    if (!session?.user?.id) {
       throw new UnauthorizedException('User not authenticated');
     }
-    return userId;
+    return session.user.id;
   }
 
   @Get('current')

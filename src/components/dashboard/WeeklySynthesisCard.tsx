@@ -52,7 +52,6 @@ export function WeeklySynthesisCard({ user }: { user: any }) {
         method: isManualRefresh ? 'POST' : 'GET',
         credentials: 'include',
         headers: {
-          'x-user-id': user.id,
           'x-user-lang': i18n.language || 'fr',
         },
       })

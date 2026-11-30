@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
 import { DashboardBottomNav } from '@/components/layout/DashboardBottomNav'
 import { SoulLoader } from '@/components/ui/soul-loader'
 import { useTranslation } from 'react-i18next'
-import { getArchetypeInfo, getLocalizedInsight } from '@/lib/archetypes'
+import { getLocalizedInsight } from '@/lib/archetypes'
 
 export const Route = createFileRoute('/profile')({
   component: ProfilePage,
