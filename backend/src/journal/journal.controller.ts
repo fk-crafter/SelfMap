@@ -7,7 +7,9 @@ import {
   Body,
   Req,
   UnauthorizedException,
+  BadRequestException,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { JournalService } from './journal.service';
 import type { Request } from 'express';
 import { auth } from '../auth';
@@ -28,6 +30,7 @@ export class JournalController {
   }
 
   @Post()
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   async createEntry(
     @Req() req: Request,
     @Body('content') content: string,
@@ -38,8 +41,22 @@ export class JournalController {
     });
     if (!session?.user) throw new UnauthorizedException('User not identified');
 
+    const trimmedContent = typeof content === 'string' ? content.trim() : '';
+    if (!trimmedContent) {
+      throw new BadRequestException('Journal entry cannot be empty');
+    }
+    if (trimmedContent.length > 10000) {
+      throw new BadRequestException(
+        'Journal entry is too long (maximum 10000 characters)',
+      );
+    }
+
     const userLang = lang || (req.headers['x-user-lang'] as string) || 'fr';
-    return this.journalService.createEntry(session.user.id, content, userLang);
+    return this.journalService.createEntry(
+      session.user.id,
+      trimmedContent,
+      userLang,
+    );
   }
 
   @Delete(':id')

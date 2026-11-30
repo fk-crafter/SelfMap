@@ -8,6 +8,7 @@ import {
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import { auth, prisma } from '../auth';
 import { fromNodeHeaders } from 'better-auth/node';
@@ -83,6 +84,7 @@ export class UserController {
   }
 
   @Post('redeem-beta')
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   async redeemBetaCode(@Req() req: Request, @Body() body: { code?: string }) {
     const session = await auth.api.getSession({
       headers: fromNodeHeaders(req.headers),
@@ -117,6 +119,7 @@ export class UserController {
   }
 
   @Post('setup')
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
   async setupCoach(
     @Req() req: Request,
     @Body() body: { mbtiType: string; gender?: string; lang?: string },

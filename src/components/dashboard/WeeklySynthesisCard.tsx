@@ -64,6 +64,9 @@ export function WeeklySynthesisCard({ user }: { user: any }) {
             t('synthesis.refreshedSuccess', 'Synthèse mise à jour !'),
           )
         }
+      } else if (isManualRefresh) {
+        const errData = await res.json().catch(() => null)
+        toast.error(errData?.message || t('synthesis.loadError'))
       }
     } catch (err) {
       console.error('Failed to load weekly synthesis:', err)
@@ -267,19 +270,23 @@ export function WeeklySynthesisCard({ user }: { user: any }) {
               </div>
 
               <div className="flex items-center justify-between border-t border-white/10 p-4 px-6 bg-black/20">
-                <Button
-                  variant="ghost"
-                  onClick={() => fetchSynthesis(true)}
-                  disabled={isRefreshing || isLoading}
-                  className="rounded-full text-xs text-[#c8c5d0] hover:text-[#e9c349] hover:bg-white/5 flex items-center gap-2"
-                >
-                  <RefreshCw
-                    className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
-                  />
-                  {isRefreshing
-                    ? t('synthesis.refreshing')
-                    : t('synthesis.refreshSynthesis')}
-                </Button>
+                {isPro ? (
+                  <Button
+                    variant="ghost"
+                    onClick={() => fetchSynthesis(true)}
+                    disabled={isRefreshing || isLoading}
+                    className="rounded-full text-xs text-[#c8c5d0] hover:text-[#e9c349] hover:bg-white/5 flex items-center gap-2"
+                  >
+                    <RefreshCw
+                      className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
+                    />
+                    {isRefreshing
+                      ? t('synthesis.refreshing')
+                      : t('synthesis.refreshSynthesis')}
+                  </Button>
+                ) : (
+                  <div />
+                )}
 
                 <Button
                   onClick={() => setIsOpen(false)}

@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  HttpException,
+  HttpStatus,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { AiService } from '../ai/ai.service';
 
@@ -128,19 +133,42 @@ export class SynthesisService {
     }
 
     const { week, year } = getIsoWeekAndYear();
+    const isPro = user.plan === 'PRO' || user.plan === 'BETA';
 
-    if (!force) {
-      const existing = await this.prisma.weeklySynthesis.findUnique({
-        where: {
-          userId_year_weekNumber: {
-            userId,
-            year,
-            weekNumber: week,
-          },
+    const existing = await this.prisma.weeklySynthesis.findUnique({
+      where: {
+        userId_year_weekNumber: {
+          userId,
+          year,
+          weekNumber: week,
         },
-      });
-      if (existing) {
+      },
+    });
+
+    if (existing) {
+      if (!force) {
         return this.parseSynthesis(existing);
+      }
+
+      const isFr = userLang.toLowerCase().startsWith('fr');
+
+      if (!isPro) {
+        throw new HttpException(
+          isFr
+            ? "L'actualisation manuelle de la synthèse est réservée aux membres du Sanctuaire PRO."
+            : 'Manual synthesis refresh is reserved for Sanctuary PRO members.',
+          HttpStatus.TOO_MANY_REQUESTS,
+        );
+      }
+
+      const cooldownMs = 5 * 60 * 1000;
+      if (Date.now() - existing.updatedAt.getTime() < cooldownMs) {
+        throw new HttpException(
+          isFr
+            ? 'Veuillez patienter quelques minutes avant de régénérer votre synthèse.'
+            : 'Please wait a few minutes before regenerating your synthesis.',
+          HttpStatus.TOO_MANY_REQUESTS,
+        );
       }
     }
 
@@ -170,7 +198,6 @@ export class SynthesisService {
     });
 
     const chatMessages = conversation?.messages || [];
-    const isPro = user.plan === 'PRO' || user.plan === 'BETA';
 
     const aiResult = await this.aiService.generateWeeklySynthesis({
       userName: user.name,

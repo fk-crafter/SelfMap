@@ -6,7 +6,9 @@ import {
   Headers,
   Req,
   UnauthorizedException,
+  BadRequestException,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { ChatService } from './chat.service';
 import type { Request } from 'express';
 import { auth } from '../auth';
@@ -27,6 +29,7 @@ export class ChatController {
   }
 
   @Post('send')
+  @Throttle({ default: { limit: 15, ttl: 60000 } })
   async sendMessage(
     @Req() req: Request,
     @Headers('x-user-lang') userLang: string,
@@ -37,9 +40,20 @@ export class ChatController {
     });
     if (!session?.user) throw new UnauthorizedException('User not identified');
 
+    const trimmedContent =
+      typeof body?.content === 'string' ? body.content.trim() : '';
+    if (!trimmedContent) {
+      throw new BadRequestException('Message content cannot be empty');
+    }
+    if (trimmedContent.length > 4000) {
+      throw new BadRequestException(
+        'Message is too long (maximum 4000 characters)',
+      );
+    }
+
     const reply = await this.chatService.sendMessage(
       session.user.id,
-      body.content,
+      trimmedContent,
       userLang,
     );
 

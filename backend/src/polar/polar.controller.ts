@@ -1,8 +1,10 @@
 import { Controller, Post, Req, Res } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import type { RawBodyRequest } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { PolarService } from './polar.service';
 
+@SkipThrottle()
 @Controller('webhooks/polar')
 export class PolarController {
   constructor(private readonly polarService: PolarService) {}

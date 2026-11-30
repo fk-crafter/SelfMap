@@ -6,6 +6,7 @@ import {
   Headers,
   UnauthorizedException,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import {
   SynthesisService,
   type ParsedWeeklySynthesis,
@@ -38,6 +39,7 @@ export class SynthesisController {
   }
 
   @Post('generate')
+  @Throttle({ default: { limit: 3, ttl: 60000 } })
   async generateSynthesis(
     @Req() req: Request,
     @Headers('x-user-lang') userLang: string = 'fr',

@@ -10,6 +10,7 @@ async function bootstrap() {
   });
 
   app.set('trust proxy', 1);
+  app.useBodyParser('json', { limit: '100kb' });
 
   app.enableCors({
     origin: [
