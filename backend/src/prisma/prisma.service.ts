@@ -1,25 +1,30 @@
-import { Injectable, type OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  type OnModuleInit,
+  type OnModuleDestroy,
+} from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
-import { Pool } from 'pg';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { pgPool, prismaAdapterInstance } from '../auth';
 
 @Injectable()
-export class PrismaService extends PrismaClient implements OnModuleInit {
+export class PrismaService
+  extends PrismaClient
+  implements OnModuleInit, OnModuleDestroy
+{
   constructor() {
-    const connectionString = process.env.DATABASE_URL;
-
-    if (!connectionString) {
+    if (!process.env.DATABASE_URL) {
       throw new Error('DATABASE_URL est introuvable au démarrage de Prisma.');
     }
 
-    const pool = new Pool({ connectionString });
-
-    const adapter = new PrismaPg(pool);
-
-    super({ adapter });
+    super({ adapter: prismaAdapterInstance });
   }
 
   async onModuleInit() {
     await this.$connect();
+  }
+
+  async onModuleDestroy() {
+    await this.$disconnect();
+    await pgPool.end().catch(() => null);
   }
 }

@@ -6,13 +6,16 @@ import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const connectionString = process.env.DATABASE_URL;
-const pool = new Pool({
+export const pgPool = new Pool({
   connectionString,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
   ssl: { rejectUnauthorized: false },
 });
-const adapter = new PrismaPg(pool);
+export const prismaAdapterInstance = new PrismaPg(pgPool);
 
-export const prisma = new PrismaClient({ adapter });
+export const prisma = new PrismaClient({ adapter: prismaAdapterInstance });
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
