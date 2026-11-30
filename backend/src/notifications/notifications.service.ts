@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../prisma/prisma.service';
 import * as webpush from 'web-push';
 
@@ -26,7 +27,9 @@ export class NotificationsService {
   private readonly publicKey = process.env.VAPID_PUBLIC_KEY || '';
   private readonly privateKey = process.env.VAPID_PRIVATE_KEY || '';
   private readonly subject =
-    process.env.VAPID_SUBJECT || 'mailto:contact@selfmap.app';
+    process.env.VAPID_SUBJECT || 'mailto:khhfofo93@gmail.com';
+  private lastEveningBroadcastDate: string | null = null;
+  private lastSundayBroadcastDate: string | null = null;
 
   constructor(private prisma: PrismaService) {
     if (this.publicKey && this.privateKey) {
@@ -158,5 +161,143 @@ export class NotificationsService {
       body,
       url: '/journal',
     });
+  }
+
+  private getTodayKey(): string {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  @Cron('0 20 * * *', { timeZone: 'Europe/Paris' })
+  async handleScheduledEveningReminders() {
+    return this.broadcastEveningReminders();
+  }
+
+  @Cron('0 18 * * 0', { timeZone: 'Europe/Paris' })
+  async handleScheduledSundaySynthesisReminders() {
+    return this.broadcastSundaySynthesisReminders();
+  }
+
+  async broadcastEveningReminders(force = false) {
+    const today = this.getTodayKey();
+    if (!force && this.lastEveningBroadcastDate === today) {
+      return { skipped: true, reason: 'Already sent today' };
+    }
+    this.lastEveningBroadcastDate = today;
+
+    const subscriberRows = await this.prisma.pushSubscription.findMany({
+      distinct: ['userId'],
+      select: { userId: true },
+    });
+
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+
+    let sentUsers = 0;
+    let totalDelivered = 0;
+
+    for (const { userId } of subscriberRows) {
+      const hasEntryToday = await this.prisma.journalEntry.count({
+        where: {
+          userId,
+          createdAt: { gte: startOfDay },
+        },
+      });
+
+      if (hasEntryToday > 0) continue;
+
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true, insight: true },
+      });
+
+      const isEn =
+        Boolean(user?.insight) &&
+        /\b(the|your|you|with|and)\b/i.test(user?.insight || '') &&
+        !/[éèêàùçîôœ]/i.test(user?.insight || '');
+
+      const firstName = user?.name ? user.name.split(' ')[0] : '';
+
+      const payload: PushPayload = isEn
+        ? {
+            title: firstName
+              ? `Evening Sanctuary, ${firstName} 🌿`
+              : 'Your Evening Sanctuary 🌿',
+            body: 'Take a quiet moment tonight to write down your thoughts in your journal.',
+            url: '/journal',
+            tag: `evening-journal-${today}`,
+          }
+        : {
+            title: firstName
+              ? `Le Sanctuaire du soir, ${firstName} 🌿`
+              : 'Votre Sanctuaire du soir 🌿',
+            body: 'Prenez un instant calme ce soir pour déposer vos pensées dans votre journal.',
+            url: '/journal',
+            tag: `evening-journal-${today}`,
+          };
+
+      const res = await this.sendToUser(userId, payload);
+      if (res.success > 0) {
+        sentUsers++;
+        totalDelivered += res.success;
+      }
+    }
+
+    this.logger.log(
+      `[Evening Reminders] Sent to ${sentUsers} user(s) (${totalDelivered} device(s))`,
+    );
+    return { skipped: false, sentUsers, totalDelivered };
+  }
+
+  async broadcastSundaySynthesisReminders(force = false) {
+    const today = this.getTodayKey();
+    if (!force && this.lastSundayBroadcastDate === today) {
+      return { skipped: true, reason: 'Already sent today' };
+    }
+    this.lastSundayBroadcastDate = today;
+
+    const subscriberRows = await this.prisma.pushSubscription.findMany({
+      distinct: ['userId'],
+      select: { userId: true },
+    });
+
+    let sentUsers = 0;
+    let totalDelivered = 0;
+
+    for (const { userId } of subscriberRows) {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true, insight: true },
+      });
+
+      const isEn =
+        Boolean(user?.insight) &&
+        /\b(the|your|you|with|and)\b/i.test(user?.insight || '') &&
+        !/[éèêàùçîôœ]/i.test(user?.insight || '');
+
+      const payload: PushPayload = isEn
+        ? {
+            title: 'Your Weekly Synthesis is Ready ✨',
+            body: 'Discover the emotional climate and key insights of your week in your Sanctuary.',
+            url: '/dashboard',
+            tag: `sunday-synthesis-${today}`,
+          }
+        : {
+            title: 'Votre Synthèse Hebdomadaire est prête ✨',
+            body: 'Découvrez le climat émotionnel et les enseignements de votre semaine dans votre Sanctuaire.',
+            url: '/dashboard',
+            tag: `sunday-synthesis-${today}`,
+          };
+
+      const res = await this.sendToUser(userId, payload);
+      if (res.success > 0) {
+        sentUsers++;
+        totalDelivered += res.success;
+      }
+    }
+
+    this.logger.log(
+      `[Sunday Synthesis Reminders] Sent to ${sentUsers} user(s) (${totalDelivered} device(s))`,
+    );
+    return { skipped: false, sentUsers, totalDelivered };
   }
 }

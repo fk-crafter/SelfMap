@@ -1,4 +1,14 @@
 {
+  "crons": [
+    {
+      "path": "/api/notifications/cron/evening",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/notifications/cron/sunday",
+      "schedule": "0 17 * * 0"
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:match*",
