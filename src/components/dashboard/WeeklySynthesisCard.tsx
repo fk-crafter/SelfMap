@@ -98,7 +98,7 @@ export function WeeklySynthesisCard({ user }: { user: any }) {
           </div>
           {synthesis?.weekNumber && (
             <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#c8c5d0]">
-              Semaine {synthesis.weekNumber}
+              {t('synthesis.weekBadge', { week: synthesis.weekNumber })}
             </span>
           )}
         </div>
@@ -292,7 +292,7 @@ export function WeeklySynthesisCard({ user }: { user: any }) {
                   onClick={() => setIsOpen(false)}
                   className="rounded-full bg-white/10 px-5 py-1.5 text-xs font-medium text-[#c8c5d0] hover:bg-white/20"
                 >
-                  Fermer
+                  {t('synthesis.close')}
                 </Button>
               </div>
             </motion.div>

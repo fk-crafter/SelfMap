@@ -29,7 +29,7 @@ export function Footer() {
             {t('footer.terms')}
           </Link>
           <a
-            href="mailto:contact@soultype.test"
+            href="mailto:khhfofo93@gmail.com"
             className="transition-colors hover:text-[#e9c349]"
           >
             {t('footer.contact')}

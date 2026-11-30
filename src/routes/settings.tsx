@@ -63,7 +63,7 @@ function SettingsPage() {
       })
 
       if (updateError) {
-        toast.error(updateError.message || 'Failed to update name.')
+        toast.error(updateError.message || t('settings.updateNameFailed'))
         setIsLoading(false)
         return
       }
@@ -72,10 +72,10 @@ function SettingsPage() {
         setUser({ ...user, name: name.trim() })
       }
 
-      toast.success('Profile updated successfully!')
+      toast.success(t('settings.profileUpdated'))
       setIsLoading(false)
     } catch (err) {
-      toast.error('An unexpected error occurred.')
+      toast.error(t('auth.unexpectedError'))
       setIsLoading(false)
     }
   }
@@ -94,11 +94,11 @@ function SettingsPage() {
       })
 
       if (delError) {
-        toast.error(delError.message || 'Failed to delete account.')
+        toast.error(delError.message || t('settings.deleteAccountFailed'))
         setIsDeleting(false)
       }
     } catch (err) {
-      toast.error('An unexpected error occurred.')
+      toast.error(t('auth.unexpectedError'))
       setIsDeleting(false)
     }
   }

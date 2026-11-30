@@ -11,7 +11,6 @@ import { HomeContent } from '@/components/home/HomeContent'
 export const Route = createFileRoute('/')({
   component: IndexPage,
   loader: async () => {
-    await new Promise((resolve) => setTimeout(resolve, 300))
     return { usersHelped: 1205 }
   },
   head: () => ({

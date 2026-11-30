@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { SoulLoader } from '@/components/ui/soul-loader'
+import { useTranslation } from 'react-i18next'
 
 export function OnboardingReveal({
   avatarUrl,
@@ -10,6 +11,7 @@ export function OnboardingReveal({
   avatarUrl: string
   onComplete: () => void
 }) {
+  const { t } = useTranslation()
   const isAvatarUrl =
     avatarUrl &&
     (avatarUrl.startsWith('http://') ||
@@ -56,7 +58,7 @@ export function OnboardingReveal({
             transition={{ delay: 0.4 }}
             className="mb-8 font-serif text-3xl text-[#c9ebd0]"
           >
-            Your Soul Coach is ready.
+            {t('dashboard.coachReady')}
           </motion.h2>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -67,12 +69,12 @@ export function OnboardingReveal({
               onClick={onComplete}
               className="rounded-full bg-[#e9c349] px-8 py-6 text-sm font-bold tracking-wider text-[#001809] transition-transform hover:scale-105 hover:bg-[#e9c349]/90"
             >
-              ENTER SANCTUARY
+              {t('dashboard.enterSanctuaryBtn')}
             </Button>
           </motion.div>
         </motion.div>
       ) : (
-        <SoulLoader size="lg" sublabel="Summoning Coach..." />
+        <SoulLoader size="lg" sublabel={t('dashboard.summoningCoach')} />
       )}
     </div>
   )

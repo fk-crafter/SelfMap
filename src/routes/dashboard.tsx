@@ -253,7 +253,7 @@ function DashboardPage() {
       setShowReveal(true)
     } catch (err: any) {
       console.error('Coach generation error:', err)
-      toast.error('Coach generation failed. Please try again.')
+      toast.error(t('dashboard.coachGenError'))
     } finally {
       setIsGenerating(false)
     }
@@ -304,11 +304,11 @@ function DashboardPage() {
               {t('dashboard.psychologicalArchitecture')}
             </h3>
             <p className="text-sm leading-relaxed text-[#c8c5d0]/90 mb-6">
-              Initial cognitive mapping suggests a dominant <br />
+              {t('dashboard.dominantStructurePrefix')} <br />
               <span className="text-4xl mt-6 mb-6 block">
                 <ScrambleText text={user.type} />
               </span>
-              structure.
+              {t('dashboard.dominantStructureSuffix')}
             </p>
             <Button
               onClick={() => setOnboardingStep('gender')}
@@ -325,7 +325,10 @@ function DashboardPage() {
           <div className="w-full max-w-md rounded-[2rem] border border-white/10 bg-[#032110] p-8 shadow-2xl relative overflow-hidden">
             {isGenerating ? (
               <div className="py-6">
-                <SoulLoader size="md" sublabel="Summoning Coach..." />
+                <SoulLoader
+                  size="md"
+                  sublabel={t('dashboard.summoningCoach')}
+                />
               </div>
             ) : (
               <>
