@@ -106,7 +106,7 @@ function RegisterPage() {
     setIsLoading(true)
     setError('')
 
-    const assignedPlan = vipCode.trim() === 'USERBETA' ? 'BETA' : 'FREE'
+    const trimmedBetaCode = vipCode.trim()
 
     try {
       const { error: signUpError } = await authClient.signUp.email({
@@ -116,8 +116,14 @@ function RegisterPage() {
         type: effectiveProfile.type,
         scores: JSON.stringify(effectiveProfile.scores),
         insight: effectiveProfile.insight,
-        plan: assignedPlan,
         callbackURL: window.location.origin,
+        fetchOptions: trimmedBetaCode
+          ? {
+              headers: {
+                'x-beta-code': trimmedBetaCode,
+              },
+            }
+          : undefined,
       })
 
       if (signUpError) {

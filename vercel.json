@@ -9,6 +9,10 @@
       "destination": "https://selfmap-bck.onrender.com/users/setup"
     },
     {
+      "source": "/users/redeem-beta",
+      "destination": "https://selfmap-bck.onrender.com/users/redeem-beta"
+    },
+    {
       "source": "/users/admin/list",
       "destination": "https://selfmap-bck.onrender.com/users/admin/list"
     },

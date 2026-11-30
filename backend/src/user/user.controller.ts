@@ -82,6 +82,40 @@ export class UserController {
     });
   }
 
+  @Post('redeem-beta')
+  async redeemBetaCode(@Req() req: Request, @Body() body: { code?: string }) {
+    const session = await auth.api.getSession({
+      headers: fromNodeHeaders(req.headers),
+    });
+
+    if (!session) {
+      throw new UnauthorizedException('Unauthorized');
+    }
+
+    const expectedBetaCode = process.env.BETA_ACCESS_CODE || 'USERBETA';
+    const submittedCode = (body.code || '').trim();
+
+    if (!submittedCode || submittedCode !== expectedBetaCode) {
+      throw new BadRequestException('Invalid BETA access code');
+    }
+
+    const currentUser = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { plan: true },
+    });
+
+    if (currentUser?.plan === 'PRO') {
+      return { success: true, plan: 'PRO' };
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id: session.user.id },
+      data: { plan: 'BETA' },
+    });
+
+    return { success: true, plan: updatedUser.plan };
+  }
+
   @Post('setup')
   async setupCoach(
     @Req() req: Request,

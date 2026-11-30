@@ -76,7 +76,7 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
         defaultValue: 'FREE',
-        input: true,
+        input: false,
       },
       isAdmin: {
         type: 'boolean',
@@ -94,6 +94,35 @@ export const auth = betterAuth({
       subscriptionStatus: { type: 'string', required: false, input: false },
     },
     changeEmail: { enabled: true },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        before(user, ctx) {
+          const betaCode = (ctx?.headers?.get('x-beta-code') || '').trim();
+          const expectedBetaCode = process.env.BETA_ACCESS_CODE || 'USERBETA';
+          const assignedPlan =
+            betaCode && betaCode === expectedBetaCode ? 'BETA' : 'FREE';
+
+          return Promise.resolve({
+            data: {
+              ...user,
+              plan: assignedPlan,
+            },
+          });
+        },
+      },
+      update: {
+        before(data) {
+          const safeData = { ...data } as Record<string, unknown>;
+          delete safeData.plan;
+          delete safeData.isAdmin;
+          return Promise.resolve({
+            data: safeData,
+          });
+        },
+      },
+    },
   },
   advanced: {
     defaultCookieAttributes: {
