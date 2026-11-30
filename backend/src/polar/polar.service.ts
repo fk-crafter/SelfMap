@@ -37,30 +37,33 @@ export class PolarService {
     signatureHeaders: Record<string, string>,
     secret: string,
   ) {
-    let webhookPayload: PolarWebhookPayload;
+    const payloadStr = payloadBuffer.toString('utf8');
+    let webhookPayload: PolarWebhookPayload | undefined;
+    let lastError: unknown;
 
-    try {
-      const wh = new Webhook(secret);
-      webhookPayload = wh.verify(
-        payloadBuffer.toString('utf8'),
-        signatureHeaders,
-      ) as PolarWebhookPayload;
-    } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      console.warn(`[Polar Webhook Verification Warning] ${errorMessage}`);
+    const secretCandidates = [
+      Buffer.from(secret.trim(), 'utf8').toString('base64'),
+      secret.trim(),
+    ];
 
-      const isDev = process.env.NODE_ENV !== 'production';
-      if (errorMessage.includes('timestamp') || isDev) {
-        try {
-          webhookPayload = JSON.parse(
-            payloadBuffer.toString('utf8'),
-          ) as PolarWebhookPayload;
-        } catch {
-          throw new Error('Invalid JSON payload');
-        }
-      } else {
-        throw err;
+    for (const candidate of secretCandidates) {
+      try {
+        const wh = new Webhook(candidate);
+        webhookPayload = wh.verify(
+          payloadStr,
+          signatureHeaders,
+        ) as PolarWebhookPayload;
+        break;
+      } catch (err: unknown) {
+        lastError = err;
       }
+    }
+
+    if (!webhookPayload) {
+      const errorMessage =
+        lastError instanceof Error ? lastError.message : String(lastError);
+      console.error(`[Polar Webhook Verification Failed] ${errorMessage}`);
+      throw new Error(`Webhook signature verification failed: ${errorMessage}`);
     }
 
     const eventType = webhookPayload.type;
@@ -110,8 +113,9 @@ export class PolarService {
       }
 
       if (targetUser) {
-        const isActive = data.status === 'active';
-        const newPlan = isActive ? 'PRO' : 'FREE';
+        const isActive = data.status === 'active' || data.status === 'trialing';
+        const fallbackPlan = targetUser.plan === 'BETA' ? 'BETA' : 'FREE';
+        const newPlan = isActive ? 'PRO' : fallbackPlan;
         const cancelAtPeriodEnd = Boolean(data.cancel_at_period_end);
         const currentPeriodEnd = data.current_period_end
           ? new Date(data.current_period_end)
