@@ -78,7 +78,18 @@ function ProfilePage() {
     )
   }
 
-  let scores = { E: 50, I: 50, S: 50, N: 50, T: 50, F: 50, J: 50, P: 50 }
+  let scores: {
+    E: number
+    I: number
+    S: number
+    N: number
+    T: number
+    F: number
+    J: number
+    P: number
+    A?: number
+    Turbulent?: number
+  } = { E: 50, I: 50, S: 50, N: 50, T: 50, F: 50, J: 50, P: 50 }
   if (profile.scores) {
     try {
       scores = JSON.parse(profile.scores)
@@ -187,6 +198,16 @@ function ProfilePage() {
               rightValue={scores.P}
               colorClass="bg-[#ffb4ab] shadow-[0_0_10px_#ffb4ab]"
             />
+            {typeof scores.A === 'number' &&
+              typeof scores.Turbulent === 'number' && (
+                <DimensionBar
+                  leftLabel={t('profile.assertive')}
+                  rightLabel={t('profile.turbulent')}
+                  leftValue={scores.A}
+                  rightValue={scores.Turbulent}
+                  colorClass="bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]"
+                />
+              )}
           </div>
         </Card>
 

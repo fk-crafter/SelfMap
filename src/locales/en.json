@@ -338,6 +338,8 @@
     "feeling": "Feeling",
     "judging": "Judging",
     "perceiving": "Perceiving",
+    "assertive": "Assertive",
+    "turbulent": "Turbulent",
     "calibrationTitle": "Calibration Score",
     "calibrationSubtitle": "Reflects your ongoing psychological alignment"
   },
@@ -444,6 +446,8 @@
     "partiallyDisagree": "Partially Disagree",
     "neutral": "Neutral",
     "back": "Back",
+    "prevQuestion": "Previous Question",
+    "exitQuiz": "Exit",
     "dimension": "Dimension",
     "analyzing": "Analyzing your essence...",
     "analyzingDesc": "We are configuring your Soul Coach based on your answers.",
@@ -452,7 +456,7 @@
     "resultSummaryTitle": "How Your Mind Works",
     "resultEncouragementTitle": "A Note from your Soul Coach",
     "resultStrengthsTitle": "Your Natural Strengths",
-    "resultDimensionsTitle": "Your 4 Psychological Axes",
+    "resultDimensionsTitle": "Your 5 Psychological Axes",
     "resultCta": "Save My Assessment & Meet My Soul Coach",
     "resultCtaLoggedIn": "Enter My Sanctuary & Meet My Soul Coach",
     "resultSubtext": "100% Free • Your Soul Coach is ready and calibrated to your profile"

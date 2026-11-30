@@ -33,7 +33,7 @@ export const questions: ApiQuestion[] = [
     dimension: 'E',
     direction: 'negative',
     question: 'You prefer solitary hobbies or activities over group ones.',
-    questionFr: 'Vous préférez les loisirs solitaires plutôt qu en groupe.',
+    questionFr: "Vous préférez les loisirs solitaires plutôt qu'en groupe.",
   },
 
   {
@@ -97,7 +97,7 @@ export const questions: ApiQuestion[] = [
     question:
       "You prioritize facts over people's feelings when determining a course of action.",
     questionFr:
-      'Vous donnez la priorité aux faits plutôt qu aux sentiments des personnes pour agir.',
+      "Vous donnez la priorité aux faits plutôt qu'aux sentiments des personnes pour agir.",
   },
   {
     id: 12,
@@ -105,7 +105,7 @@ export const questions: ApiQuestion[] = [
     direction: 'negative',
     question: 'You favor a sensitive approach over absolute honesty.',
     questionFr:
-      'Vous privilégiez une approche bienveillante plutôt qu une franchise absolue.',
+      "Vous privilégiez une approche bienveillante plutôt qu'une franchise absolue.",
   },
 
   {
@@ -157,7 +157,7 @@ export const questions: ApiQuestion[] = [
     question:
       'Even a small mistake can cause you to doubt your overall abilities.',
     questionFr:
-      'Une simple petite erreur peut vous faire douter de l ensemble de vos capacités.',
+      "Une simple petite erreur peut vous faire douter de l'ensemble de vos capacités.",
   },
   {
     id: 19,

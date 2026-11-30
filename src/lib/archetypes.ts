@@ -290,7 +290,7 @@ export const ARCHETYPES: Record<string, ArchetypeInfo> = {
 }
 
 export function getArchetypeInfo(type?: string | null): ArchetypeInfo {
-  const key = (type || 'INTJ').toUpperCase()
+  const key = (type || 'INTJ').toUpperCase().trim().split('-')[0].slice(0, 4)
   return key in ARCHETYPES ? ARCHETYPES[key] : ARCHETYPES.INTJ
 }
 

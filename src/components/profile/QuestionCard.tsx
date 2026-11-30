@@ -10,10 +10,11 @@ interface ApiQuestion {
 
 interface QuestionCardProps {
   question: ApiQuestion
+  selectedScore?: number
   onAnswer: (score: number) => void
 }
 
-export function QuestionCard({ onAnswer }: QuestionCardProps) {
+export function QuestionCard({ selectedScore, onAnswer }: QuestionCardProps) {
   const { t } = useTranslation()
   const options = [
     {
@@ -60,26 +61,33 @@ export function QuestionCard({ onAnswer }: QuestionCardProps) {
       </div>
 
       <div className="flex w-full items-center justify-between gap-2 px-1">
-        {options.map((option, index) => (
-          <button
-            key={index}
-            onClick={() => onAnswer(option.value)}
-            title={option.label}
-            className={cn(
-              'rounded-full border border-white/10 bg-white/5 transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#e9c349]/30',
-              option.size,
-              index <= 1
-                ? 'hover:border-[#e9c349]/40 hover:bg-[#e9c349]/5'
-                : '',
-              index === 2
-                ? 'hover:border-[#c8c5d0]/40 hover:bg-[#c8c5d0]/5'
-                : '',
-              index >= 3
-                ? 'hover:border-[#ffb4ab]/40 hover:bg-[#ffb4ab]/5'
-                : '',
-            )}
-          />
-        ))}
+        {options.map((option, index) => {
+          const isSelected = selectedScore === option.value
+          return (
+            <button
+              key={index}
+              type="button"
+              onClick={() => onAnswer(option.value)}
+              title={option.label}
+              className={cn(
+                'cursor-pointer rounded-full border transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#e9c349]/30',
+                option.size,
+                isSelected
+                  ? `${option.activeColor} border-white/40 scale-110`
+                  : 'border-white/10 bg-white/5',
+                !isSelected && index <= 1
+                  ? 'hover:border-[#e9c349]/40 hover:bg-[#e9c349]/5'
+                  : '',
+                !isSelected && index === 2
+                  ? 'hover:border-[#c8c5d0]/40 hover:bg-[#c8c5d0]/5'
+                  : '',
+                !isSelected && index >= 3
+                  ? 'hover:border-[#ffb4ab]/40 hover:bg-[#ffb4ab]/5'
+                  : '',
+              )}
+            />
+          )
+        })}
       </div>
     </div>
   )

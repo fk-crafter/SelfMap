@@ -6,7 +6,7 @@ import {
   Compass,
   CheckCircle2,
 } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useUserStore } from '@/store/userStore'
 import { authClient } from '@/lib/auth-client'
@@ -38,6 +38,8 @@ type FinalScores = {
   F: number
   J: number
   P: number
+  A: number
+  Turbulent: number
 }
 
 function TestPage() {
@@ -59,21 +61,6 @@ function TestPage() {
     scores: FinalScores
   } | null>(null)
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search)
-      if (params.get('loader') === '1') {
-        setIsAnalyzing(true)
-      } else if (params.get('preview') === '1') {
-        setComputedResult({
-          type: 'INTJ',
-          scores: { E: 24, I: 76, N: 82, S: 18, T: 68, F: 32, J: 74, P: 26 },
-        })
-        setShowResult(true)
-      }
-    }
-  }, [])
-
   const handleAnswer = async (score: number) => {
     const currentQuestion = questions[currentIndex]
 
@@ -89,12 +76,10 @@ function TestPage() {
     } else {
       setIsAnalyzing(true)
 
-      const axisSums = { E: 0, N: 0, T: 0, J: 0 }
-      const axisCounts = { E: 0, N: 0, T: 0, J: 0 }
+      const axisSums = { E: 0, N: 0, T: 0, J: 0, A: 0 }
+      const axisCounts = { E: 0, N: 0, T: 0, J: 0, A: 0 }
 
       questions.forEach((q) => {
-        if (q.dimension === 'A') return
-
         const answerScore = newAnswers[q.id] ?? 0
         const calculatedScore =
           q.direction === 'positive' ? answerScore : -answerScore
@@ -104,6 +89,7 @@ function TestPage() {
       })
 
       const getPercentageForAxis = (sum: number, count: number) => {
+        if (count === 0) return 50
         const maxPossibleScore = count * 2
         const rawPercentage =
           ((sum + maxPossibleScore) / (maxPossibleScore * 2)) * 100
@@ -114,6 +100,7 @@ function TestPage() {
       const pN = getPercentageForAxis(axisSums.N, axisCounts.N)
       const pT = getPercentageForAxis(axisSums.T, axisCounts.T)
       const pJ = getPercentageForAxis(axisSums.J, axisCounts.J)
+      const pA = getPercentageForAxis(axisSums.A, axisCounts.A)
 
       const finalScores: FinalScores = {
         E: pE,
@@ -124,9 +111,13 @@ function TestPage() {
         F: 100 - pT,
         J: pJ,
         P: 100 - pJ,
+        A: pA,
+        Turbulent: 100 - pA,
       }
 
-      const computedType = `${finalScores.E >= finalScores.I ? 'E' : 'I'}${finalScores.N >= finalScores.S ? 'N' : 'S'}${finalScores.T >= finalScores.F ? 'T' : 'F'}${finalScores.J >= finalScores.P ? 'J' : 'P'}`
+      const baseType = `${finalScores.E >= finalScores.I ? 'E' : 'I'}${finalScores.N >= finalScores.S ? 'N' : 'S'}${finalScores.T >= finalScores.F ? 'T' : 'F'}${finalScores.J >= finalScores.P ? 'J' : 'P'}`
+      const identitySuffix = finalScores.A >= finalScores.Turbulent ? 'A' : 'T'
+      const computedType = `${baseType}-${identitySuffix}`
       const archetype = getArchetypeInfo(computedType)
       const richInsight = isFr ? archetype.summaryFr : archetype.summaryEn
 
@@ -273,6 +264,13 @@ function TestPage() {
                   rightValue={scores.P}
                   colorClass="bg-[#ffb4ab] shadow-[0_0_10px_#ffb4ab]"
                 />
+                <DimensionBar
+                  leftLabel={t('profile.assertive')}
+                  rightLabel={t('profile.turbulent')}
+                  leftValue={scores.A}
+                  rightValue={scores.Turbulent}
+                  colorClass="bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]"
+                />
               </div>
             </div>
           </Card>
@@ -330,16 +328,37 @@ function TestPage() {
         }}
         className="relative z-10 flex shrink-0 flex-row items-center justify-between px-6 pb-6"
       >
-        <Link
-          to="/"
-          className="flex flex-row items-center gap-2 rounded-full py-2 text-sm font-bold text-[#c9ebd0] transition-colors hover:text-[#e9c349] active:scale-95"
-        >
-          <ArrowLeft className="h-5 w-5" />
-          {t('test.back')}
-        </Link>
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#e9c349]">
-          {currentIndex + 1} / {questions.length}
-        </p>
+        {currentIndex > 0 ? (
+          <button
+            type="button"
+            onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
+            className="flex cursor-pointer flex-row items-center gap-2 rounded-full py-2 text-sm font-bold text-[#c9ebd0] transition-colors hover:text-[#e9c349] active:scale-95"
+          >
+            <ArrowLeft className="h-5 w-5" />
+            {t('test.prevQuestion')}
+          </button>
+        ) : (
+          <Link
+            to="/"
+            className="flex flex-row items-center gap-2 rounded-full py-2 text-sm font-bold text-[#c9ebd0] transition-colors hover:text-[#e9c349] active:scale-95"
+          >
+            <ArrowLeft className="h-5 w-5" />
+            {t('test.back')}
+          </Link>
+        )}
+        <div className="flex items-center gap-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#e9c349]">
+            {currentIndex + 1} / {questions.length}
+          </p>
+          {currentIndex > 0 && (
+            <Link
+              to="/"
+              className="text-xs font-medium text-[#c8c5d0]/50 transition-colors hover:text-[#c9ebd0]"
+            >
+              {t('test.exitQuiz')}
+            </Link>
+          )}
+        </div>
       </header>
 
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center p-6">
@@ -364,7 +383,11 @@ function TestPage() {
             </motion.div>
           </AnimatePresence>
 
-          <QuestionCard question={currentQuestion} onAnswer={handleAnswer} />
+          <QuestionCard
+            question={currentQuestion}
+            selectedScore={userAnswers[currentQuestion.id]}
+            onAnswer={handleAnswer}
+          />
         </div>
       </main>
 

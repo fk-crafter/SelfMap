@@ -338,6 +338,8 @@
     "feeling": "Sentiment",
     "judging": "Jugement",
     "perceiving": "Perception",
+    "assertive": "Assuré (A)",
+    "turbulent": "Prudent (T)",
     "calibrationTitle": "Score de Calibration",
     "calibrationSubtitle": "Reflète votre alignement psychologique au fil du temps"
   },
@@ -444,6 +446,8 @@
     "partiallyDisagree": "Plutôt pas d'accord",
     "neutral": "Neutre",
     "back": "Retour",
+    "prevQuestion": "Question précédente",
+    "exitQuiz": "Quitter",
     "dimension": "Dimension",
     "analyzing": "Analyse de votre essence...",
     "analyzingDesc": "Nous configurons votre Soul Coach à partir de vos réponses.",
@@ -452,7 +456,7 @@
     "resultSummaryTitle": "Votre Fonctionnement Cognitif",
     "resultEncouragementTitle": "Le Mot de votre Soul Coach",
     "resultStrengthsTitle": "Vos Forces Naturelles",
-    "resultDimensionsTitle": "Vos 4 Axes Psychologiques",
+    "resultDimensionsTitle": "Vos 5 Axes Psychologiques",
     "resultCta": "Sauvegarder mon Bilan & Rencontrer mon Soul Coach",
     "resultCtaLoggedIn": "Accéder à mon Sanctuaire & mon Soul Coach",
     "resultSubtext": "Gratuit • Votre Soul Coach est prêt et calibré sur votre profil"

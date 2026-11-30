@@ -34,7 +34,7 @@ export const TEMPERAMENTS_MAP: Partial<Record<string, Temperament>> = {
 
 export function getTemperamentFromType(mbtiType?: string | null): Temperament {
   if (!mbtiType) return 'universal'
-  const normalized = mbtiType.toUpperCase().trim()
+  const normalized = mbtiType.toUpperCase().trim().split('-')[0].slice(0, 4)
   return TEMPERAMENTS_MAP[normalized] ?? 'universal'
 }
 

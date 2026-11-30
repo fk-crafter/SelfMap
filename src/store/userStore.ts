@@ -10,6 +10,8 @@ export interface UserScores {
   F: number
   J: number
   P: number
+  A?: number
+  Turbulent?: number
 }
 
 export interface UserProfile {
