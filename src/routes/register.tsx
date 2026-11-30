@@ -17,6 +17,7 @@ import { authClient } from '@/lib/auth-client'
 import { useUserStore } from '@/store/userStore'
 import type { UserProfile } from '@/store/userStore'
 import { registerSchema } from '@/lib/validations'
+import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 
 export const Route = createFileRoute('/register')({
@@ -307,9 +308,10 @@ function RegisterPage() {
               <Button
                 type="button"
                 variant="outline"
-                className="flex h-12 w-full items-center justify-center rounded-full border border-white/10 bg-transparent text-sm font-semibold text-[#c8c5d0] transition-all hover:bg-white/5 active:scale-[0.98]"
+                onClick={() => toast.info(t('auth.googleComingSoon'))}
+                className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 bg-transparent text-sm font-semibold text-[#c8c5d0]/70 transition-all hover:bg-white/5 active:scale-[0.98]"
               >
-                <svg className="mr-3 h-4 w-4 opacity-80" viewBox="0 0 24 24">
+                <svg className="mr-1 h-4 w-4 opacity-60" viewBox="0 0 24 24">
                   <path
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                     fill="#ffffff"
@@ -327,7 +329,10 @@ function RegisterPage() {
                     fill="#ffffff"
                   />
                 </svg>
-                {t('auth.signUpGoogle')}
+                <span>{t('auth.signUpGoogle')}</span>
+                <span className="rounded-full border border-[#e9c349]/30 bg-[#e9c349]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#e9c349]">
+                  {t('auth.comingSoonBadge')}
+                </span>
               </Button>
             </form>
 
