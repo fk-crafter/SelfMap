@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ChatModule } from './chat/chat.module';
 import { JournalModule } from './journal/journal.module';
-import { AiController } from './ai/ai.controller';
 import { AiService } from './ai/ai.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { UserController } from './user/user.controller';
@@ -20,7 +19,7 @@ import { NotificationsModule } from './notifications/notifications.module';
     SynthesisModule,
     NotificationsModule,
   ],
-  controllers: [AiController, UserController],
+  controllers: [UserController],
   providers: [AiService],
 })
 export class AppModule {}
