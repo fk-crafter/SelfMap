@@ -83,42 +83,35 @@ export function FeaturesBento() {
               <div className="relative flex h-64 w-64 items-center justify-center">
                 <motion.div
                   animate={{
-                    scale: [1, 1, 2.5, 2.5, 1],
+                    scale: [1, 1, 1.35, 1.35, 1],
                     opacity: [1, 1, 0, 0, 1],
                   }}
                   transition={{
-                    duration: 5,
+                    duration: 8,
                     repeat: Infinity,
-                    times: [0, 0.4, 0.5, 0.9, 1],
+                    times: [0, 0.35, 0.5, 0.85, 1],
                     ease: 'easeInOut',
                   }}
-                  className="absolute inset-0 flex items-center justify-center"
+                  className="absolute inset-0 flex items-center justify-center will-change-transform"
                 >
-                  <div className="absolute h-48 w-48 rounded-full border border-white/10 border-t-white/40 animate-[spin_3s_linear_infinite]" />
-                  <div className="absolute h-36 w-36 rounded-full border border-[#c5c0fe]/20 border-b-[#c5c0fe]/60 animate-[spin_2s_linear_infinite_reverse]" />
-                  <div className="absolute h-24 w-24 rounded-full border border-[#e9c349]/10 border-l-[#e9c349]/80 animate-[spin_1.5s_linear_infinite]" />
+                  <div className="absolute h-48 w-48 rounded-full border border-white/10 border-t-white/40 animate-[spin_8s_linear_infinite]" />
+                  <div className="absolute h-36 w-36 rounded-full border border-[#c5c0fe]/20 border-b-[#c5c0fe]/60 animate-[spin_6s_linear_infinite_reverse]" />
+                  <div className="absolute h-24 w-24 rounded-full border border-[#e9c349]/10 border-l-[#e9c349]/80 animate-[spin_4.5s_linear_infinite]" />
                   <div className="absolute h-12 w-12 rounded-full bg-[#e9c349]/20 blur-md animate-pulse" />
                 </motion.div>
 
                 <motion.div
                   animate={{
-                    scale: [0.3, 0.3, 1, 1, 0.3],
+                    scale: [0.8, 0.8, 1, 1, 0.8],
                     opacity: [0, 0, 1, 1, 0],
-                    filter: [
-                      'blur(15px)',
-                      'blur(15px)',
-                      'blur(0px)',
-                      'blur(0px)',
-                      'blur(15px)',
-                    ],
                   }}
                   transition={{
-                    duration: 5,
+                    duration: 8,
                     repeat: Infinity,
-                    times: [0, 0.4, 0.5, 0.9, 1],
+                    times: [0, 0.35, 0.5, 0.85, 1],
                     ease: 'easeInOut',
                   }}
-                  className="absolute flex h-32 w-32 items-center justify-center rounded-full border border-[#e9c349]/40 bg-[rgba(233,195,73,0.15)] text-[#e9c349] shadow-[0_0_40px_rgba(233,195,73,0.3)] backdrop-blur-md"
+                  className="absolute flex h-32 w-32 items-center justify-center rounded-full border border-[#e9c349]/40 bg-[rgba(233,195,73,0.15)] text-[#e9c349] shadow-[0_0_40px_rgba(233,195,73,0.3)] backdrop-blur-md will-change-transform"
                 >
                   <UserCircle className="h-16 w-16 stroke-[1.2]" />
                 </motion.div>
