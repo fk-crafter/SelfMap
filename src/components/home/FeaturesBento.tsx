@@ -209,9 +209,13 @@ export function FeaturesBento() {
                 <BookOpen className="h-14 w-14 stroke-1" />
 
                 <motion.div
-                  className="absolute -right-3 -top-2 opacity-0 transition-opacity duration-500 group-hover:opacity-100 text-[#e9c349]"
-                  animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 180] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+                  className="absolute -right-3 -top-2 opacity-0 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:opacity-100 text-[#e9c349]"
+                  animate={{ scale: [1, 1.15, 1] }}
+                  transition={{
+                    duration: 2.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
                 >
                   <Sparkles className="h-5 w-5" />
                 </motion.div>
