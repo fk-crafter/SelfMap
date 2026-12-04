@@ -4,7 +4,7 @@ import {
   Target,
   BookOpen,
   UserCircle,
-  Sparkles,
+  Feather,
 } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { useTranslation } from 'react-i18next'
@@ -204,21 +204,25 @@ export function FeaturesBento() {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="relative z-10 flex items-center justify-center text-[#c9ebd0]/30 transition-all duration-500 group-hover:text-[#c9ebd0]/90 group-hover:drop-shadow-[0_0_15px_rgba(201,235,208,0.4)]"
+                className="relative z-10 flex items-center justify-center [perspective:600px]"
               >
-                <BookOpen className="h-14 w-14 stroke-1" />
+                <div className="relative h-16 w-12 [transform:rotateX(55deg)] transition-transform duration-700 ease-out group-hover:[transform:translateX(22px)_rotateX(42deg)] [transform-style:preserve-3d]">
+                  <div className="absolute inset-0 flex flex-col justify-center gap-1.5 rounded-r-md rounded-l-[2px] border border-[#c9ebd0]/30 border-b-2 border-b-[#c9ebd0]/50 bg-[#001809] px-2.5 shadow-[0_12px_20px_rgba(0,0,0,0.6)] transition-colors duration-500 group-hover:border-[#c9ebd0]/80 group-hover:shadow-[0_14px_25px_rgba(201,235,208,0.15)]">
+                    <div className="h-[1px] w-full bg-[#c9ebd0]/40" />
+                    <div className="h-[1px] w-4/5 bg-[#c9ebd0]/30" />
+                    <div className="h-[1px] w-full bg-[#c9ebd0]/40" />
+                    <div className="h-[1px] w-2/3 bg-[#c9ebd0]/30" />
+                  </div>
 
-                <motion.div
-                  className="absolute -right-3 -top-2 opacity-0 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:opacity-100 text-[#e9c349]"
-                  animate={{ scale: [1, 1.15, 1] }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                >
-                  <Sparkles className="h-5 w-5" />
-                </motion.div>
+                  <div className="absolute inset-0 origin-left rounded-r-md rounded-l-[2px] border border-[#c9ebd0]/40 border-b-2 border-b-[#c9ebd0]/60 bg-[#03200f] transition-all duration-700 ease-out group-hover:border-[#c9ebd0]/90 group-hover:[transform:rotateY(-155deg)] [transform-style:preserve-3d]">
+                    <div className="absolute inset-y-0 left-1.5 w-[1px] bg-[#c9ebd0]/20" />
+                    <div className="flex h-full w-full items-center justify-center pl-1">
+                      <div className="h-3.5 w-3.5 rounded-full border border-[#e9c349]/50" />
+                    </div>
+                  </div>
+                </div>
+
+                <Feather className="absolute -right-8 -top-2 h-5 w-5 translate-x-2 -translate-y-2 rotate-12 stroke-[1.5] text-[#e9c349] opacity-0 transition-all duration-500 delay-150 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:rotate-0 group-hover:opacity-100" />
               </motion.div>
             </div>
           </Card>
