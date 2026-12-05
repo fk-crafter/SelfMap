@@ -1,5 +1,13 @@
-import { useRef, useState } from 'react'
-import { motion, useScroll, useMotionValueEvent } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  motion,
+  useScroll,
+  useMotionValueEvent,
+  useInView,
+  useMotionValue,
+  useTransform,
+  animate,
+} from 'motion/react'
 import {
   MessageSquare,
   Target,
@@ -13,7 +21,23 @@ import { useTranslation } from 'react-i18next'
 export function FeaturesBento() {
   const { t } = useTranslation()
   const journalRef = useRef<HTMLDivElement>(null)
+  const scoreRef = useRef<HTMLDivElement>(null)
   const [isJournalOpen, setIsJournalOpen] = useState(false)
+
+  const isScoreInView = useInView(scoreRef, { once: true })
+  const scoreCount = useMotionValue(0)
+  const roundedScore = useTransform(scoreCount, (latest) => Math.round(latest))
+
+  useEffect(() => {
+    if (isScoreInView) {
+      const controls = animate(scoreCount, 87, {
+        duration: 1.5,
+        delay: 0.5,
+        ease: 'easeOut',
+      })
+      return () => controls.stop()
+    }
+  }, [isScoreInView, scoreCount])
 
   const { scrollYProgress } = useScroll({
     target: journalRef,
@@ -145,6 +169,7 @@ export function FeaturesBento() {
         </motion.div>
 
         <motion.div
+          ref={scoreRef}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
@@ -165,9 +190,9 @@ export function FeaturesBento() {
 
             <div className="mt-8 flex flex-col gap-3">
               <div className="flex items-end gap-1">
-                <span className="font-serif text-5xl leading-none text-[#e9c349]">
-                  87
-                </span>
+                <motion.span className="font-serif text-5xl leading-none text-[#e9c349] tabular-nums">
+                  {roundedScore}
+                </motion.span>
                 <span className="font-serif text-xl leading-none text-[#e9c349]/60 mb-1">
                   %
                 </span>
