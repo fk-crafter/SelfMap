@@ -1,4 +1,5 @@
-import { motion } from 'motion/react'
+import { useRef, useState } from 'react'
+import { motion, useScroll, useMotionValueEvent } from 'motion/react'
 import {
   MessageSquare,
   Target,
@@ -11,6 +12,17 @@ import { useTranslation } from 'react-i18next'
 
 export function FeaturesBento() {
   const { t } = useTranslation()
+  const journalRef = useRef<HTMLDivElement>(null)
+  const [isJournalOpen, setIsJournalOpen] = useState(false)
+
+  const { scrollYProgress } = useScroll({
+    target: journalRef,
+    offset: ['center 65%', 'center 40%'],
+  })
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    setIsJournalOpen(latest > 0.5)
+  })
 
   return (
     <section className="relative z-10 mt-32 flex w-full max-w-6xl flex-col items-center px-6">
@@ -174,12 +186,16 @@ export function FeaturesBento() {
         </motion.div>
 
         <motion.div
+          ref={journalRef}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
         >
-          <Card className="group relative flex h-full flex-col justify-between overflow-hidden border border-white/5 bg-[rgba(197,192,254,0.02)] p-6 backdrop-blur-xl md:p-8">
+          <Card
+            data-open={isJournalOpen}
+            className="group relative flex h-full flex-col justify-between overflow-hidden border border-white/5 bg-[rgba(197,192,254,0.02)] p-6 backdrop-blur-xl md:p-8"
+          >
             <div>
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-[#c9ebd0]">
                 <BookOpen className="h-5 w-5" />
@@ -194,7 +210,7 @@ export function FeaturesBento() {
 
             <div className="mt-8 relative flex h-24 w-full items-center justify-center">
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="h-16 w-16 rounded-full bg-[#c9ebd0]/0 blur-xl transition-all duration-700 ease-out group-hover:scale-150 group-hover:bg-[#c9ebd0]/15" />
+                <div className="h-16 w-16 rounded-full bg-[#c9ebd0]/0 blur-xl transition-all duration-700 ease-out md:group-hover:scale-150 md:group-hover:bg-[#c9ebd0]/15 max-md:group-data-[open=true]:scale-150 max-md:group-data-[open=true]:bg-[#c9ebd0]/15" />
               </div>
 
               <motion.div
@@ -206,15 +222,15 @@ export function FeaturesBento() {
                 }}
                 className="relative z-10 flex items-center justify-center [perspective:600px]"
               >
-                <div className="relative h-16 w-12 [transform:rotateX(55deg)] transition-transform duration-700 ease-out group-hover:[transform:translateX(22px)_rotateX(42deg)] [transform-style:preserve-3d]">
-                  <div className="absolute inset-0 flex flex-col justify-center gap-1.5 rounded-r-md rounded-l-[2px] border border-[#c9ebd0]/30 border-b-2 border-b-[#c9ebd0]/50 bg-[#001809] px-2.5 shadow-[0_12px_20px_rgba(0,0,0,0.6)] transition-colors duration-500 group-hover:border-[#c9ebd0]/80 group-hover:shadow-[0_14px_25px_rgba(201,235,208,0.15)]">
+                <div className="relative h-16 w-12 [transform:rotateX(55deg)] transition-transform duration-700 ease-out md:group-hover:[transform:translateX(22px)_rotateX(42deg)] max-md:group-data-[open=true]:[transform:translateX(22px)_rotateX(42deg)] [transform-style:preserve-3d]">
+                  <div className="absolute inset-0 flex flex-col justify-center gap-1.5 rounded-r-md rounded-l-[2px] border border-[#c9ebd0]/30 border-b-2 border-b-[#c9ebd0]/50 bg-[#001809] px-2.5 shadow-[0_12px_20px_rgba(0,0,0,0.6)] transition-colors duration-500 md:group-hover:border-[#c9ebd0]/80 md:group-hover:shadow-[0_14px_25px_rgba(201,235,208,0.15)] max-md:group-data-[open=true]:border-[#c9ebd0]/80 max-md:group-data-[open=true]:shadow-[0_14px_25px_rgba(201,235,208,0.15)]">
                     <div className="h-[1px] w-full bg-[#c9ebd0]/40" />
                     <div className="h-[1px] w-4/5 bg-[#c9ebd0]/30" />
                     <div className="h-[1px] w-full bg-[#c9ebd0]/40" />
                     <div className="h-[1px] w-2/3 bg-[#c9ebd0]/30" />
                   </div>
 
-                  <div className="absolute inset-0 origin-left rounded-r-md rounded-l-[2px] border border-[#c9ebd0]/40 border-b-2 border-b-[#c9ebd0]/60 bg-[#03200f] transition-all duration-700 ease-out group-hover:border-[#c9ebd0]/90 group-hover:[transform:rotateY(-155deg)] [transform-style:preserve-3d]">
+                  <div className="absolute inset-0 origin-left rounded-r-md rounded-l-[2px] border border-[#c9ebd0]/40 border-b-2 border-b-[#c9ebd0]/60 bg-[#03200f] transition-all duration-700 ease-out md:group-hover:border-[#c9ebd0]/90 md:group-hover:[transform:rotateY(-155deg)] max-md:group-data-[open=true]:border-[#c9ebd0]/90 max-md:group-data-[open=true]:[transform:rotateY(-155deg)] [transform-style:preserve-3d]">
                     <div className="absolute inset-y-0 left-1.5 w-[1px] bg-[#c9ebd0]/20" />
                     <div className="flex h-full w-full items-center justify-center pl-1">
                       <div className="h-3.5 w-3.5 rounded-full border border-[#e9c349]/50" />
@@ -222,7 +238,7 @@ export function FeaturesBento() {
                   </div>
                 </div>
 
-                <Feather className="absolute -right-8 -top-2 h-5 w-5 translate-x-2 -translate-y-2 rotate-12 stroke-[1.5] text-[#e9c349] opacity-0 transition-all duration-500 delay-150 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:rotate-0 group-hover:opacity-100" />
+                <Feather className="absolute -right-8 -top-2 h-5 w-5 translate-x-2 -translate-y-2 rotate-12 stroke-[1.5] text-[#e9c349] opacity-0 transition-all duration-500 delay-150 ease-out md:group-hover:translate-x-0 md:group-hover:translate-y-0 md:group-hover:rotate-0 md:group-hover:opacity-100 max-md:group-data-[open=true]:translate-x-0 max-md:group-data-[open=true]:translate-y-0 max-md:group-data-[open=true]:rotate-0 max-md:group-data-[open=true]:opacity-100" />
               </motion.div>
             </div>
           </Card>
