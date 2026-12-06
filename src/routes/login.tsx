@@ -330,16 +330,16 @@ function LoginPage() {
 
               <div
                 aria-disabled="true"
-                className="relative w-full select-none pointer-events-none"
+                className="relative w-full select-none overflow-hidden rounded-full pointer-events-none"
               >
                 <Button
                   type="button"
                   variant="outline"
                   disabled
                   tabIndex={-1}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] text-sm font-semibold text-[#c8c5d0]/70 disabled:opacity-100"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] text-sm font-semibold text-[#c8c5d0]/60 disabled:opacity-100"
                 >
-                  <svg className="mr-1 h-4 w-4 opacity-70" viewBox="0 0 24 24">
+                  <svg className="mr-1 h-4 w-4 opacity-60" viewBox="0 0 24 24">
                     <path
                       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                       fill="#ffffff"
@@ -360,16 +360,18 @@ function LoginPage() {
                   <span>{t('auth.continueGoogle')}</span>
                 </Button>
 
-                <div
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(-45deg, #facc15 0px, #facc15 6px, #0a0a0a 6px, #0a0a0a 12px)',
-                  }}
-                  className="absolute -right-2 -top-2.5 rotate-6 rounded-sm border border-black px-2 py-0.5 shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
-                >
-                  <span className="bg-[#facc15] px-1.5 py-0.5 text-[9px] font-black tracking-[0.16em] text-black uppercase">
-                    {t('auth.comingSoonBadge')}
-                  </span>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(-45deg, #facc15 0px, #facc15 10px, #0a0a0a 10px, #0a0a0a 20px)',
+                    }}
+                    className="flex w-[112%] -rotate-3 items-center justify-center border-y border-black py-0.5 shadow-[0_3px_14px_rgba(0,0,0,0.9)]"
+                  >
+                    <span className="bg-[#facc15] px-2.5 py-0.5 text-[9px] font-black tracking-[0.2em] text-black uppercase">
+                      ⚠ {t('auth.comingSoonTape')} ⚠
+                    </span>
+                  </div>
                 </div>
               </div>
             </form>
